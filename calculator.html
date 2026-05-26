@@ -1,0 +1,152 @@
+<!--Simple Calculator with buttons for each operation and each number with an user-friendly interface-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --surface: #1c1c1c;
+            --text-primary: #f5f5f5;
+            --text-muted: #bdbdbd;
+            --accent: #ffd400;
+            --accent-hover: #ffea66;
+            --accent-strong: #ffc300;
+            --border: #2e2e2e;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle at top, #1a1a1a 0%, var(--bg-primary) 55%);
+            color: var(--text-primary);
+        }
+        .calculator {
+            background-color: var(--surface);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            width: min(92vw, 340px);
+        }
+        .display {
+            width: 100%;
+            box-sizing: border-box;
+            height: 48px;
+            margin-bottom: 12px;
+            text-align: right;
+            padding: 6px 10px;
+            font-size: 20px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            -webkit-text-fill-color: var(--text-primary);
+            opacity: 1;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--accent);
+            color: #111111;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .button:hover {
+            background-color: var(--accent-hover);
+        }
+        .button:active {
+            transform: translateY(1px);
+        }
+        .button.operator {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .button.operator:hover {
+            background-color: rgba(255, 212, 0, 0.12);
+        }
+        .button.equal {
+            background-color: var(--accent-strong);
+        }
+        .button.clear {
+            background-color: #222222;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .button.clear:hover {
+            background-color: #2b2b2b;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" class="display" id="display" disabled>
+        <div class="buttons">
+            <button class="button" onclick="appendNumber('7')">7</button>
+            <button class="button" onclick="appendNumber('8')">8</button>
+            <button class="button" onclick="appendNumber('9')">9</button>
+            <button class="button operator" onclick="appendOperator('/')">/</button>
+            <button class="button" onclick="appendNumber('4')">4</button>
+            <button class="button" onclick="appendNumber('5')">5</button>
+            <button class="button" onclick="appendNumber('6')">6</button>
+            <button class="button operator" onclick="appendOperator('*')">*</button>
+            <button class="button" onclick="appendNumber('1')">1</button>
+            <button class="button" onclick="appendNumber('2')">2</button>
+            <button class="button" onclick="appendNumber('3')">3</button>
+            <button class="button operator" onclick="appendOperator('-')">-</button>
+            <button class="button" onclick="appendNumber('0')">0</button>
+            <button class="button clear" onclick="clearDisplay()">C</button>
+            <button class="button equal" onclick="calculateResult()">=</button>
+            <button class="button operator" onclick="appendOperator('+')">+</button>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '';
+
+        function appendNumber(number) {
+            currentInput += number;
+            display.value = currentInput;
+        }
+
+        function appendOperator(operator) {
+            if (currentInput !== '') {
+                currentInput += operator;
+                display.value = currentInput;
+            }
+        }
+
+        function clearDisplay() {
+            currentInput = '';
+            display.value = '';
+        }
+
+        function calculateResult() {
+            try {
+                currentInput = eval(currentInput).toString();
+                display.value = currentInput;
+            } catch (error) {
+                display.value = 'Error';
+                currentInput = '';
+            }
+        }
+    </script>
+</body>
+</html>
+
